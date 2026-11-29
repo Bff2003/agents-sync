@@ -1,0 +1,65 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--executable-path",
+        "/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      ]
+    },
+    "browsermcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@browsermcp/mcp@latest"
+      ]
+    },
+    "desktop": {
+      "command": "/mnt/c/Users/bfarrobinha/.local/bin/uvx.exe",
+      "args": [
+        "pyautogui-mcp"
+      ],
+      "env": {
+        "PYAUTOGUI_PAUSE": "0.1"
+      }
+    },
+    "computer-control-mcp": {
+      "command": "/mnt/c/Users/bfarrobinha/.local/bin/uvx.exe",
+      "args": [
+        "--python",
+        "3.12",
+        "computer-control-mcp@latest"
+      ]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/bfarrobinha"
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "/home/bfarrobinha"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    }
+  }
+}
