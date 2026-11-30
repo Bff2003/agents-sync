@@ -1,36 +1,63 @@
 # .agents
 
-Project-local standard (@agents-dev/cli) for AGENTS.md + MCP + SKILLS.
+Configuração centralizada de **MCPs**, **Skills** e **Agents** com sincronização por scripts Python simples (`sync.py`).
 
-## Quick workflow
-- `agents status` to inspect enabled integrations and MCP state.
-- `agents mcp add <url-or-name>` to add one server for all selected tools.
-- `agents mcp test --runtime` to validate connectivity.
-- `agents sync` to materialize generated configuration.
-- `agents sync --check` for CI-safe drift detection.
+## Estrutura
 
-## Source files (commit these)
-- `agents.json`: selected integrations + MCP servers + workspace behavior
-- `skills/*/SKILL.md`: project skills
+- `mcp_config.json` — Servidores MCP (`mcpServers`)
+- `skills/` — Skills reutilizáveis
+- `agents/` — Perfis/prompts de agentes
+- `prompts/` — Prompts/comandos reutilizáveis
+- `presets/<nome>/` — Presets específicos por tipo de projeto (`mcp_config.json`, `skills/`, `agents/`, `prompts/`)
+- `sync.py` — Sincroniza tudo (`sync_mcp.py`, `sync_skills.py`, `sync_agents.py`, `sync_prompts.py`)
 
-## Root instruction file
-- `../AGENTS.md`: canonical instruction document
+## Como usar
 
-## Local/private files (do not commit)
-- `local.json`: machine-specific MCP overrides and secrets
+### 1. Sincronização Global
+Aplica a configuração de `~/.agents/` globalmente para **Antigravity/Gemini**, **Claude Code**, **VS Code**, **Cursor**, **Windsurf** e **OpenCode**:
 
-## Generated files
-- `generated/*`: renderer outputs used by `agents sync`
-- `mcp_config.json`: Antigravity CLI workspace MCP config
-- `generated/vscode.settings.state.json`: managed VS Code hide state
+```bash
+python3 ~/.agents/sync.py
+```
 
-## Common materialized outputs
-- `.codex/config.toml`
-- `.gemini/settings.json`
-- `.vscode/mcp.json`
-- `.vscode/settings.json`
-- `.cursor/mcp.json`
-- `.agents/mcp_config.json`
-- `opencode.json`
-- `.windsurf/skills/`
-- `~/.codeium/windsurf/mcp_config.json` (global)
+### 2. Sincronização Local (num projeto)
+Abre o terminal na pasta do projeto (ex: terminal integrado do VS Code) e corre:
+
+```bash
+# Usa a configuração base de ~/.agents/
+python3 ~/.agents/sync.py --local
+
+# Ou usa um preset específico de ~/.agents/presets/<nome>/
+python3 ~/.agents/sync.py --preset <nome>
+```
+
+Isto cria na raiz do projeto:
+- `.vscode/mcp.json`, `.mcp.json`, `.cursor/mcp.json`, `opencode.json`
+- `.gemini/skills`, `.claude/skills`, `.cursor/skills`, `.windsurf/skills`, `.opencode/skills`
+- `.claude/agents`, `.opencode/agents`
+
+*(Podes também passar `--project /caminho/do/projeto` em vez de fazer `cd`.)*
+
+### 3. Scripts individuais
+Cada parte pode ser sincronizada em separado (suporta `--local`, `--preset <nome>` e `--project <dir>`):
+
+```bash
+python3 ~/.agents/sync_mcp.py
+python3 ~/.agents/sync_skills.py
+python3 ~/.agents/sync_agents.py
+python3 ~/.agents/sync_prompts.py
+```
+
+## Dica para `.gitignore` (projetos locais)
+Se não quiseres versionar os ficheiros gerados no Git do projeto:
+
+```gitignore
+.mcp.json
+.vscode/mcp.json
+.claude/
+.gemini/
+.cursor/
+.windsurf/
+.opencode/
+opencode.json
+```

@@ -1,44 +1,80 @@
-# Guia Básico — `agents`
+# Guia Rápido — `~/.agents`
 
-Este guia explica de forma simples o que é a pasta `.agents` e como usar os comandos principais no dia a dia.
+Este guia explica como organizar e sincronizar os teus **MCPs**, **Skills**, **Agents** e **Prompts** entre todas as ferramentas de IA (Antigravity/Gemini, Claude Code, VS Code, Cursor, Windsurf e OpenCode) usando o `sync.py`.
 
 ---
 
-## 1. O que é isto?
+## 1. Estrutura da pasta
 
-O `agents` é uma ferramenta que centraliza as configurações dos teus assistentes de IA (como **Claude Code**, **Copilot** e **Antigravity**) num só sítio.
-
-Como correste `agents start -g`, a configuração ficou **global** (para todo o teu utilizador) dentro de:
 ```text
-/home/bfarrobinha/.agents/
+~/.agents/
+├── mcp_config.json    # Servidores MCP
+├── skills/            # Skills reutilizáveis
+├── agents/            # Perfis de agentes
+├── prompts/           # Prompts / comandos reutilizáveis
+├── presets/           # Presets específicos por tipo de projeto
+│   └── <nome>/        # (mcp_config.json, skills/, agents/, prompts/)
+├── sync.py            # Corre todos os syncs
+├── sync_mcp.py        # Só MCPs
+├── sync_skills.py     # Só Skills
+├── sync_agents.py     # Só Agents
+└── sync_prompts.py    # Só Prompts
 ```
 
 ---
 
-## 2. Comandos principais
+## 2. Sincronização Global
 
-> **Nota:** Como configuraste em modo global (`-g`), usa **`-g`** nos comandos (ou corre-os a partir de `/home/bfarrobinha`, nunca dentro de `~/.agents/` sem `-g`).
+Para aplicar tudo globalmente no teu utilizador:
 
-| Comando | Para que serve |
-| :--- | :--- |
-| `agents status -g` | Mostra o estado atual das integrações configuradas. |
-| `agents doctor -g` | Verifica se há erros ou problemas na configuração. |
-| `agents sync -g` | Sincroniza as alterações que fizeres no `agents.json` com as ferramentas. |
-| `agents sync -g --check` | Verifica se está tudo sincronizado sem alterar ficheiros. |
-| `agents start` | Inicia/configura o `agents` apenas dentro da pasta de um projeto específico (sem `-g`). |
+```bash
+python3 ~/.agents/sync.py
+```
 
 ---
 
-## 3. Ficheiros importantes nesta pasta
+## 3. Sincronização Local (num projeto)
 
-- **`agents.json`** — O ficheiro principal onde defines que ferramentas queres ativas e as suas opções.
-- **`mcp_config.json`** — Lista de servidores/ferramentas extra (MCP) sincronizada para o Antigravity.
-- **`skills/`** — Pasta onde ficam guardadas *skills* (instruções reutilizáveis para os agentes).
+Abre o terminal na pasta do projeto (ex: terminal integrado do VS Code) e escolhe:
+
+- **Usar a configuração base (`~/.agents/`):**
+  ```bash
+  python3 ~/.agents/sync.py --local
+  ```
+
+- **Usar um preset (`~/.agents/presets/<nome>/`):**
+  ```bash
+  python3 ~/.agents/sync.py --preset <nome>
+  ```
+
+*(Se não estiveres dentro da pasta do projeto, podes passar `--project /caminho/do/projeto`.)*
 
 ---
 
-## 4. Dica rápida para o dia a dia
+## 4. Sincronizar apenas uma parte
 
-1. **Se quiseres usar num projeto novo:** vai à pasta do projeto e corre `agents start` (sem `-g`) se quiseres regras específicas só para esse projeto.
-2. **Se alterares alguma coisa no `agents.json`:** corre `agents sync` logo a seguir para aplicar as mudanças.
-3. **Se algo parecer errado:** corre `agents doctor` para ver o diagnóstico.
+Cada script pode ser corrido sozinho e aceita `--local`, `--preset <nome>` e `--project <dir>`:
+
+```bash
+python3 ~/.agents/sync_mcp.py
+python3 ~/.agents/sync_skills.py
+python3 ~/.agents/sync_agents.py
+python3 ~/.agents/sync_prompts.py
+```
+
+---
+
+## 5. Dica para Git nos projetos
+
+Se não quiseres enviar os ficheiros sincronizados para o repositório do projeto, adiciona ao `.gitignore`:
+
+```gitignore
+.mcp.json
+.vscode/mcp.json
+.claude/
+.gemini/
+.cursor/
+.windsurf/
+.opencode/
+opencode.json
+```

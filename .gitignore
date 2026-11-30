@@ -1,3 +1,4 @@
 local.json
 generated/
 .DS_Store
+__pycache__/
