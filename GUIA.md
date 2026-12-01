@@ -1,6 +1,6 @@
-# Guia Rápido — `~/.agents`
+# Guia Completo — `~/.agents`
 
-Este guia explica como organizar e sincronizar os teus **MCPs**, **Skills**, **Agents** e **Prompts** entre todas as ferramentas de IA (Antigravity/Gemini, Claude Code, VS Code, Cursor, Windsurf e OpenCode) usando o `sync.py`.
+Sistema simples em Python (zero dependências) para gerir e sincronizar **MCPs**, **Skills**, **Agents** e **Prompts** entre **Antigravity/Gemini**, **Claude Code**, **VS Code**, **Cursor**, **Windsurf** e **OpenCode**.
 
 ---
 
@@ -8,28 +8,37 @@ Este guia explica como organizar e sincronizar os teus **MCPs**, **Skills**, **A
 
 ```text
 ~/.agents/
-├── mcp_config.json    # Servidores MCP
-├── skills/            # Skills reutilizáveis
+├── mcp_config.json    # Servidores MCP (mcpServers)
+├── skills/            # Skills reutilizáveis (SKILL.md)
 ├── agents/            # Perfis de agentes
 ├── prompts/           # Prompts / comandos reutilizáveis
 ├── presets/           # Presets específicos por tipo de projeto
 │   └── <nome>/        # (mcp_config.json, skills/, agents/, prompts/)
-├── sync.py            # Corre todos os syncs
+├── sync.py            # Script principal (corre tudo + menu interativo)
 ├── sync_mcp.py        # Só MCPs
 ├── sync_skills.py     # Só Skills
 ├── sync_agents.py     # Só Agents
-└── sync_prompts.py    # Só Prompts
+├── sync_prompts.py    # Só Prompts
+└── utils.py           # Funções partilhadas
 ```
 
 ---
 
 ## 2. Sincronização Global
 
-Para aplicar tudo globalmente no teu utilizador:
+Aplica a configuração de `~/.agents/` globalmente no teu utilizador:
 
 ```bash
 python3 ~/.agents/sync.py
 ```
+
+O script pergunta de forma interativa para quais ferramentas queres sincronizar:
+- Escreve os números separados por vírgula (ex: `1,3,6`)
+- Ou carrega em **Enter** para sincronizar todas
+- Para saltar a pergunta (ex: num atalho/script), usa `--all`:
+  ```bash
+  python3 ~/.agents/sync.py --all
+  ```
 
 ---
 
@@ -47,11 +56,25 @@ Abre o terminal na pasta do projeto (ex: terminal integrado do VS Code) e escolh
   python3 ~/.agents/sync.py --preset <nome>
   ```
 
-*(Se não estiveres dentro da pasta do projeto, podes passar `--project /caminho/do/projeto`.)*
+*(Se não estiveres dentro da pasta do projeto, passa `--project /caminho/do/projeto`.)*
 
 ---
 
-## 4. Sincronizar apenas uma parte
+## 4. Unsync (remover symlinks)
+
+Remove apenas os symlinks criados pelo `sync.py` (nunca apaga pastas reais):
+
+```bash
+# Unsync global
+python3 ~/.agents/sync.py --unsync
+
+# Unsync local (num projeto)
+python3 ~/.agents/sync.py --local --unsync
+```
+
+---
+
+## 5. Scripts individuais
 
 Cada script pode ser corrido sozinho e aceita `--local`, `--preset <nome>` e `--project <dir>`:
 
@@ -64,7 +87,7 @@ python3 ~/.agents/sync_prompts.py
 
 ---
 
-## 5. Dica para Git nos projetos
+## 6. Dica para Git nos projetos
 
 Se não quiseres enviar os ficheiros sincronizados para o repositório do projeto, adiciona ao `.gitignore`:
 
