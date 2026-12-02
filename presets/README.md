@@ -1,19 +1,19 @@
 # Presets
 
-Cada subpasta em `presets/` representa um preset específico para projetos (ex: `presets/backend/`):
+Each subfolder in `presets/` represents a project-specific preset (e.g., `presets/backend/`):
 
 ```text
 presets/
-  <nome-do-preset>/
-    mcp_config.json   (opcional)
-    skills/           (opcional)
-    agents/           (opcional)
-    prompts/          (opcional)
+  <preset-name>/
+    mcp_config.json   (optional)
+    skills/           (optional)
+    agents/           (optional)
+    prompts/          (optional)
 ```
 
-Para aplicar um preset localmente na pasta de um projeto:
+To apply a preset locally in a project folder:
 
 ```bash
-cd /caminho/do/projeto
-python3 ~/.agents/sync.py --preset <nome-do-preset>
+cd /path/to/project
+python3 ~/.agents/sync.py --preset <preset-name>
 ```

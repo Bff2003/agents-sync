@@ -1,5 +1,5 @@
-# Agentes Especializados
+# Specialized Agents
 
-Esta pasta guarda perfis e prompts específicos para diferentes tipos de agentes (ex.: programador, revisor, investigador).
+This folder stores specific profiles and prompts for different types of agents (e.g., developer, reviewer, researcher).
 
-Podes adicionar novos ficheiros `.md` aqui (um por agente) e referenciá-los nos teus projetos ou no `AGENTS.md`.
+You can add new `.md` files here (one per agent) and reference them in your projects or in `AGENTS.md`.

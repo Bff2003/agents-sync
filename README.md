@@ -1,45 +1,45 @@
-# .agents
+# Agents-Sync
 
-Configuração centralizada de **MCPs**, **Skills** e **Agents** com sincronização por scripts Python simples (`sync.py`).
+Centralized configuration for **MCPs**, **Skills**, and **Agents** with synchronization via simple Python scripts (`sync.py`).
 
-## Estrutura
+## Structure
 
-- `mcp_config.json` — Servidores MCP (`mcpServers`)
-- `skills/` — Skills reutilizáveis
-- `agents/` — Perfis/prompts de agentes
-- `prompts/` — Prompts/comandos reutilizáveis
-- `presets/<nome>/` — Presets específicos por tipo de projeto (`mcp_config.json`, `skills/`, `agents/`, `prompts/`)
-- `sync.py` — Sincroniza tudo (`sync_mcp.py`, `sync_skills.py`, `sync_agents.py`, `sync_prompts.py`)
+- `mcp_config.json` — MCP servers (`mcpServers`)
+- `skills/` — Reusable skills
+- `agents/` — Agent profiles/prompts
+- `prompts/` — Reusable prompts/commands
+- `presets/<name>/` — Project-type-specific presets (`mcp_config.json`, `skills/`, `agents/`, `prompts/`)
+- `sync.py` — Syncs everything (`sync_mcp.py`, `sync_skills.py`, `sync_agents.py`, `sync_prompts.py`)
 
-## Como usar
+## How to use
 
-### 1. Sincronização Global
-Aplica a configuração de `~/.agents/` globalmente para **Antigravity/Gemini**, **Claude Code**, **VS Code**, **Cursor**, **Windsurf** e **OpenCode**:
+### 1. Global Sync
+Applies the configuration from `~/.agents/` globally for **Antigravity/Gemini**, **Claude Code**, **VS Code**, **Cursor**, **Windsurf**, and **OpenCode**:
 
 ```bash
 python3 ~/.agents/sync.py
 ```
 
-### 2. Sincronização Local (num projeto)
-Abre o terminal na pasta do projeto (ex: terminal integrado do VS Code) e corre:
+### 2. Local Sync (in a project)
+Open the terminal in the project folder (e.g., VS Code integrated terminal) and run:
 
 ```bash
-# Usa a configuração base de ~/.agents/
+# Uses the base configuration from ~/.agents/
 python3 ~/.agents/sync.py --local
 
-# Ou usa um preset específico de ~/.agents/presets/<nome>/
-python3 ~/.agents/sync.py --preset <nome>
+# Or uses a specific preset from ~/.agents/presets/<name>/
+python3 ~/.agents/sync.py --preset <name>
 ```
 
-Isto cria na raiz do projeto:
+This creates at the project root:
 - `.vscode/mcp.json`, `.mcp.json`, `.cursor/mcp.json`, `opencode.json`
 - `.gemini/skills`, `.claude/skills`, `.cursor/skills`, `.windsurf/skills`, `.opencode/skills`
 - `.claude/agents`, `.opencode/agents`
 
-*(Podes também passar `--project /caminho/do/projeto` em vez de fazer `cd`.)*
+*(You can also pass `--project /path/to/project` instead of running `cd`.)*
 
-### 3. Scripts individuais
-Cada parte pode ser sincronizada em separado (suporta `--local`, `--preset <nome>` e `--project <dir>`):
+### 3. Individual scripts
+Each part can be synced separately (supports `--local`, `--preset <name>`, and `--project <dir>`):
 
 ```bash
 python3 ~/.agents/sync_mcp.py
@@ -48,8 +48,8 @@ python3 ~/.agents/sync_agents.py
 python3 ~/.agents/sync_prompts.py
 ```
 
-## Dica para `.gitignore` (projetos locais)
-Se não quiseres versionar os ficheiros gerados no Git do projeto:
+## Tip for `.gitignore` (local projects)
+If you don't want to track the generated files in the project's Git repository:
 
 ```gitignore
 .mcp.json
